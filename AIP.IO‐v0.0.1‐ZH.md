@@ -1,7 +1,7 @@
 ## 协议说明
 
 ### 简介
-<p align="left"><img src="https://github.com/user-attachments/assets/b43e74cf-cb86-4d43-91c7-4409d84aa7c8" width = "600" height = "300"></p>
+<p align="center"><img src="https://github.com/user-attachments/assets/b43e74cf-cb86-4d43-91c7-4409d84aa7c8" width = "600" height = "300"></p>
 Agent Interaction Protocol（AIP）是一个面向多智能体协作的分布式智能体交互协议。AIP同时支持智能体之间的互联和智能体对工具的调用。除了点对点连接外，所有的智能体和工具都可作为一个节点挂载在同一个网关中以形成互联。
 
 ### 协议特点
@@ -11,14 +11,14 @@ Agent Interaction Protocol（AIP）是一个面向多智能体协作的分布式
 - Agent间采用双向异步流的通信方式，支持全双工实时交互。
 
 ### 协议架构
-<p align="left"><img src="https://github.com/user-attachments/assets/7e593a88-ab0a-42fc-bca1-fd04fe739755" width = "350" height = "300"></p>
+<p align="center"><img src="https://github.com/user-attachments/assets/7e593a88-ab0a-42fc-bca1-fd04fe739755" width = "300" height = "240"></p>
 AIP采用分层设计，模块层按照业务逻辑封装了一系列抽象类，对外抛出交互接口。会话层管理智能体间的对话，通过唯一会话标识与异步任务协同机制，确保消息的实时处理与资源安全。传输层负责会话层与gRPC接口之间的消息分发和消息接收。
 
 -模块层：以节点或网关形式实现业务逻辑的分发与协调。
 -会话层：管理节点间每次通信的生命流程。
 -传输层：负责会话数据的接收与发送。
 
-<p align="left"><img src="https://github.com/user-attachments/assets/e674e3c6-b13c-43d2-a8c5-efb306240bd7" width = "500" height = "300"></p>
+<p align="center"><img src="https://github.com/user-attachments/assets/e674e3c6-b13c-43d2-a8c5-efb306240bd7" width = "600" height = "400"></p>
 
 AIP在通信中支持两种调用方式：请求-响应式与双向异步流式。在AIP中，智能体调用工具采用请求-响应式，智能体间通过双向异步流式进行全双工实时交互，由会话发起方负责发送会话关闭请求。
 
